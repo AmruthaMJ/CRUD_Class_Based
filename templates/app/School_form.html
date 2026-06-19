@@ -1,0 +1,30 @@
+{% extends 'app/dummy.html' %}
+
+    {% block title %}
+    <title>Create School</title>
+    {% endblock %}
+
+
+    {% block body_block %}
+    <center>
+        <h1>Create School </h1>
+
+        <br><br>
+
+         <form method="POST">
+            {% csrf_token %}
+
+            {{form.as_p}}
+
+            {% if form.instance.pk %}
+
+            <input type="submit" value="Update" class="btn btn-success">
+
+            {% else %}
+             <input type="submit" value="Create" class="btn btn-success">
+
+            {% endif %}
+
+         </form>
+    </center>
+    {% endblock %}

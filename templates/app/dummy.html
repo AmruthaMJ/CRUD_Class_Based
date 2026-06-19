@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    {% block title %}
+    <title>Document</title>
+    {% endblock %}
+
+
+</head>
+
+
+<body>
+
+<nav class="navbar bg-dark py-4" >
+    <a href="{% url 'admin:index' %}" class="text-white"> Admin Page</a>
+
+    <a href="{% url 'SchoolList' %}" class="text-white"> School List</a>
+
+    <a href="{% url 'SchoolCreate' %}" class="text-white"> School Create</a>
+
+    
+
+
+
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+{% block body_block %}
+
+{% endblock %}
+</body>
+</html>

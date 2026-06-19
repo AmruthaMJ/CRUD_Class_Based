@@ -1,0 +1,36 @@
+{% extends 'app/dummy.html' %}
+
+    {% block title %}
+    <title>Document</title>
+    {% endblock %}
+    
+
+    {% block body_block %}
+    <center>
+        <h1>Display School Details </h1>
+        <br>
+
+        <h1>The Name of the School is {{selectedschoolobject.sname}}</h1>
+        <h1>The Principal of the School is {{selectedschoolobject.sprincipal}}</h1>
+        <h1>The Location of the School is {{selectedschoolobject.slocation}}</h1>
+
+        
+        <br><br>
+
+        <h2>Students List</h2>
+
+        {% for SD in selectedschoolobject.students.all  %}
+        <h3>The Students Name is {{SD.stuname}}</h3>
+        <h3>The Students Age is {{SD.stuage}}</h3>
+        {% endfor %}
+
+
+        <br>
+        <br>
+
+        <a href="{% url 'SchoolUpdate' pk=selectedschoolobject.pk %}" class="btn btn-warning">SchoolUpdate</a>
+
+        <a href="{% url 'SchoolDelete' pk=selectedschoolobject.pk %}" class="btn btn-danger">SchoolDelete</a>
+    
+    </center>
+    {% endblock %}

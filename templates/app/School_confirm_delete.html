@@ -1,0 +1,27 @@
+{% extends 'app/dummy.html' %}
+
+    {% block title %}
+    <title>Delete</title>
+    {% endblock %}
+
+
+    {% block body_block %}
+    <center>
+        <h1>Delete View</h1>
+
+        <h2>Are You Sure You want to Delete {{deletedobject.sname}} ?</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+
+            <input type="submit" value="Yes Delete" class="btn btn-danger">
+            <br/>
+            <br/>
+
+           <a href="{% url 'SchoolList' %}" class="btn btn-warning">Back to List</a>
+          
+            <a href="{% url 'SchoolDetail' pk=deletedobject.pk %}" class="btn btn-success">Back to Details</a>
+        </form>
+    </center>
+    {% endblock %}
